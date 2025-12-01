@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Periódico Digital</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background-color: #f4f4f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #004080, #0056b3);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 3em;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .nav-bar {
+            background-color: #0056b3;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-around;
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-link {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 18px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.95em;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-link:hover {
+            background-color: #007bff;
+            border-bottom: 3px solid #ffd700;
+            transform: translateY(-2px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-item {
+            border-left: 4px solid #0056b3;
+            padding: 25px;
+            margin-bottom: 25px;
+            background: linear-gradient(to right, #f8f9fa, white);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .section-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 4px 12px rgba(0,86,179,0.2);
+        }
+
+        .section-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-item h2 {
+            color: #004080;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-item h2::before {
+            content: "📰";
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        .section-item p {
+            margin-bottom: 10px;
+            color: #555;
+            font-size: 1.05em;
+        }
+
+        .section-item strong {
+            color: #004080;
+        }
+
+        .section-item a {
+            display: inline-block;
+            margin-top: 10px;
+            color: white;
+            background-color: #0056b3;
+            padding: 10px 20px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .section-item a:hover {
+            background-color: #007bff;
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .footer {
+            background-color: #004080;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .date-banner {
+            background-color: #ffd700;
+            color: #004080;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        /* Iconos para cada sección */
+        #noticias h2::before { content: "🌍"; }
+        #economia h2::before { content: "💰"; }
+        #deportes h2::before { content: "⚽"; }
+        #politica h2::before { content: "🏛️"; }
+        #seguridad h2::before { content: "🚨"; }
+        #cultura h2::before { content: "🎭"; }
+
+        @media (max-width: 768px) {
+            .nav-bar {
+                flex-direction: column;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .section-item h2 {
+                font-size: 1.4em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Mi Periódico Digital</h1>
+        <p>Tu fuente de información diaria y confiable</p>
+    </div>
+
+    <div class="date-banner">
+        <span id="fecha-actual"></span>
+    </div>
+
+    <div class="nav-bar">
+        <a class="nav-link" href="#noticias">NOTICIAS</a>
+        <a class="nav-link" href="#economia">ECONOMÍA</a>
+        <a class="nav-link" href="#deportes">DEPORTES</a>
+        <a class="nav-link" href="#politica">POLÍTICA</a>
+        <a class="nav-link" href="#seguridad">SEGURIDAD</a>
+        <a class="nav-link" href="#cultura">CULTURA</a>
+    </div>
+
+    <div class="container">
+        <div class="section-container">
+            
+            <div class="section-item" id="noticias">
+                <h2>NOTICIAS DEL DÍA</h2>
+                <p><strong>Temas:</strong> Cobertura de sucesos globales y nacionales de última hora.</p>
+                <p>Aquí se publican los acontecimientos más relevantes del momento, ofreciendo un resumen rápido de lo que está pasando en el mundo.</p>
+                <a href="https://www.elcomercio.com/actualidad/quito/tension-avenida-simon-bolivar-vendedores-agreden-agentes-control/" target="_blank">Leer Noticias del Día</a>
+            </div>
+
+            <div class="section-item" id="economia">
+                <h2>FINANZAS</h2>
+                <p><strong>Temas:</strong> Análisis financiero, bolsa de valores, finanzas personales e indicadores económicos.</p>
+                <p>Información clave sobre la salud económica, inversiones y las tendencias que afectan tu bolsillo y el mercado global.</p>
+                <a href="https://www.elcomercio.com/actualidad/negocios/gasto-salarios-gana-protagonismo-presupuesto-2026/" target="_blank">Ir a Economía</a>
+            </div>
+
+            <div class="section-item" id="deportes">
+                <h2>DEPORTES</h2>
+                <p><strong>Temas:</strong> Resultados, crónicas, entrevistas y análisis de fútbol, baloncesto, tenis y más deportes.</p>
+                <p>Todo lo que necesitas saber sobre tus equipos favoritos, los grandes eventos deportivos y el rendimiento de los atletas.</p>
+                <a href="https://www.elcomercio.com/deportes/futbol/el-nacional-serie-b-segunda-categoria-apelacion/" target="_blank">Ver Deportes</a>
+            </div>
+            
+            <div class="section-item" id="politica">
+                <h2>FORO POLÍTICO</h2>
+                <p><strong>Temas:</strong> Decisiones gubernamentales, elecciones, debates y análisis de la política nacional e internacional.</p>
+                <p>Seguimiento a los líderes, legislaciones importantes y los movimientos que dan forma al panorama político.</p>
+                <a href="https://www.elcomercio.com/actualidad/politica/daniel-noboa-anuncia-nuevos-incentivos-migrantes-estados-unidos/" target="_blank">Acceder a Política</a>
+            </div>
+
+            <div class="section-item" id="seguridad">
+                <h2>SEGURIDAD CIUDADANA</h2>
+                <p><strong>Temas:</strong> Informes de seguridad pública, justicia, sucesos y prevención del delito.</p>
+                <p>Artículos enfocados en mantener informada a la ciudadanía sobre temas de orden público y judicial.</p>
+                <a href="https://www.eluniverso.com/noticias/seguridad/" target="_blank">Sección de Seguridad</a>
+            </div>
+
+            <div class="section-item" id="cultura">
+                <h2>ARTE Y OCIO</h2>
+                <p><strong>Temas:</strong> Estrenos de cine, reseñas de libros, exposiciones de arte y tendencias de cultura y entretenimiento.</p>
+                <p>Explora el mundo del arte, las nuevas expresiones culturales y opciones de ocio para tu tiempo libre.</p>
+                <a href="https://www.eluniverso.com/entretenimiento/" target="_blank">Explorar Cultura</a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Mi Periódico Digital. Todos los derechos reservados.</p>
+        <p>Información verificada y actualizada constantemente</p>
+    </div>
+
+    <script>
+        // Mostrar fecha actual
+        const fechaElement = document.getElementById('fecha-actual');
+        const opciones = { 
+            weekday: 'long', 
+            year: 'numeric', 
+            month: 'long', 
+            day: 'numeric' 
+        };
+        const fechaActual = new Date().toLocaleDateString('es-ES', opciones);
+        fechaElement.textContent = fechaActual.charAt(0).toUpperCase() + fechaActual.slice(1);
+
+        // Scroll suave para los enlaces de navegación
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+    
+</body>
+</html>
